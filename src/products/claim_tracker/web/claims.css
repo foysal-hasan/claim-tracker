@@ -1,0 +1,8 @@
+.tick{display:flex!important;gap:8px;align-items:baseline}.tick input{width:auto}
+.plain{list-style:none;padding:0}.plain li{padding:9px 0;border-top:1px solid var(--line)}
+.stamp{display:inline-block;font-size:.8rem;font-weight:600;padding:1px 8px;border-radius:4px;background:#e3e9ee;margin-right:8px}
+.stamp.false,.stamp.misleading{background:#fbe3e4;color:var(--bad)}.stamp.true,.stamp.mostly-true{background:#dff0e6;color:#1f6b4a}.stamp.possible{background:#fff3cf;color:var(--warn)}.stamp.repeat{background:var(--act);color:#fff}
+.card{border-top:1px solid var(--line);padding:16px 0;overflow-wrap:anywhere}.card p{margin:5px 0}.claim{font-weight:600}
+.match{border-left:3px solid var(--act);padding:2px 14px;margin:10px 0}.warn{color:var(--warn)}
+.card form,#editor form{background:#f3f6f8;padding:4px 16px 12px;border-radius:5px;margin-top:10px}
+#search input{flex:1;width:auto;min-width:0}

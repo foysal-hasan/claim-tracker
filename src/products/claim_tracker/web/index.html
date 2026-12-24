@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claim tracker</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/static/style.css">
+<link rel="stylesheet" href="claims.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header>
+  <a class="home" href="/" aria-label="All products">◂</a><strong>Claim tracker</strong>
+  <nav aria-label="Main"><a href="#check">Check a text</a><a href="#queue">Queue</a><a href="#claims">Checked claims</a></nav>
+  <div class="who" id="who"></div>
+</header>
+<p id="message" role="status" aria-live="polite"></p>
+<main id="check-view" class="page" hidden>
+  <h1>Has this been checked before?</h1>
+  <p>Paste a speech or an article. You see claims that you checked already, and new ones go to the queue.</p>
+  <form id="check-form" class="stack">
+    <label>Where is it from? <input name="title" maxlength="300" placeholder="Council debate, 4 May"></label>
+    <label>Text <textarea name="text" rows="10" maxlength="200000" required></textarea></label>
+    <label class="tick"><input name="use_ai" type="checkbox"> Let AI find the claims and settle possible matches. This sends the text to Anthropic.</label>
+    <div class="row"><button class="main">Find claims</button><button type="button" id="example">Use an example</button></div>
+  </form>
+  <h2>Earlier texts</h2>
+  <ul id="texts" class="plain"></ul>
+  <button id="older-texts" type="button" hidden>Show older</button>
+</main>
+<main id="text-view" class="page" tabindex="-1" hidden></main>
+<main id="queue-view" class="page" hidden>
+  <h1>Waiting for a check</h1>
+  <p>Claims that match no earlier check, most repeated first. A verdict needs an explanation and a source link.</p>
+  <div id="queue"></div>
+  <button id="more-queue" type="button" hidden>Show more</button>
+</main>
+<main id="claims-view" class="page" hidden>
+  <h1>Checked claims</h1>
+  <form id="search" class="row"><input name="q" type="search" maxlength="200" aria-label="Search checked claims" placeholder="Search"><button>Search</button></form>
+  <div class="row">
+    <button id="add" type="button" class="main">Add a claim</button>
+    <label class="file">Import CSV <input id="csv" type="file" accept=".csv,text/csv"></label>
+    <a href="/api/v1/claim-tracker/claims/export" download>Export CSV</a>
+    <button id="sample" type="button">Add examples</button>
+  </div>
+  <small>The CSV needs the columns claim, verdict, explanation and source_url. The column checked_on is optional.</small>
+  <div id="editor"></div>
+  <div id="claims"></div>
+  <button id="older-claims" type="button" hidden>Show older</button>
+</main>
+</body>
+</html>
