@@ -1,0 +1,6 @@
+claim,verdict,explanation,source_url,checked_on
+Crime in Aldmoor fell by 30% last year,misleading,"Synthetic example. Recorded crime fell 30% in the town centre only. Across Aldmoor it fell 4%.",https://stats.aldmoor.example/crime-2025,2026-01-20
+The new stadium cost taxpayers $90 million,false,"Synthetic example. The city paid $22 million. A private owner paid the rest.",https://audit.aldmoor.example/stadium,2025-11-03
+Aldmoor has the highest unemployment in the region,true,"Synthetic example. The regional labour survey put Aldmoor first of nine towns.",https://stats.aldmoor.example/labour,2026-02-11
+The council closed 5 libraries since 2020,mostly true,"Synthetic example. Four closed and one moved to a smaller site.",https://audit.aldmoor.example/libraries,2025-09-15
+Speed cameras do not reduce road deaths,unproven,"Synthetic example. Local data covers too few crashes to show an effect.",https://roads.aldmoor.example/cameras,2025-12-01
